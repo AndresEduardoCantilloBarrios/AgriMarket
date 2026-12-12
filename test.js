@@ -1,0 +1,43 @@
+// Pruebas funcionales del MVP (node test.js). Usan una base de datos temporal.
+process.env.DB_PATH = ":memory:";
+const app = require("./server.js");
+const srv = app.listen(0, async () => {
+  const base = "http://localhost:" + srv.address().port;
+  let ok = 0, fail = 0;
+  const check = (nombre, cond) => { cond ? ok++ : fail++; console.log((cond ? "PASS" : "FAIL") + "  " + nombre); };
+  const sesion = () => { let c = ""; return async (p, o = {}) => { const r = await fetch(base + p, { redirect: "manual", ...o, headers: { cookie: c, "content-type": "application/x-www-form-urlencoded", ...(o.headers || {}) } });
+    const sc = r.headers.get("set-cookie"); if (sc) c = sc.split(";")[0]; return { s: r.status, loc: r.headers.get("location") || "", t: await r.text() }; }; };
+  const post = (f, p, d) => f(p, { method: "POST", body: new URLSearchParams(d).toString() });
+  const prod = sesion(), cons = sesion(), vis = sesion();
+
+  check("HU-06 El catálogo público carga sin iniciar sesión", (await vis("/")).t.includes("Tomate chonto"));
+  check("HU-07 Filtrar por categoría Frutas muestra solo frutas", await (async () => { const t = (await vis("/?cat=Frutas")).t; return t.includes("Mora de Castilla") && !t.includes("Papa pastusa"); })());
+  check("HU-07 La búsqueda por palabra clave encuentra el producto", (await vis("/?q=papa")).t.includes("Papa pastusa"));
+  check("HU-07 Búsqueda sin resultados muestra mensaje informativo", (await vis("/?q=zzzz")).t.includes("No hay productos"));
+  check("HU-09 Solicitar sin sesión redirige al login", (await vis("/solicitar/1")).loc.startsWith("/login"));
+  check("HU-01 Registro con correo ya existente es rechazado", (await post(vis, "/registro", { nombre: "X", correo: "productor@demo.co", password: "12345678", rol: "productor" })).loc.includes("ya%20registrado"));
+  check("HU-01 Registro con datos incompletos muestra error", (await post(vis, "/registro", { nombre: "", correo: "a@b.co", password: "12345678", rol: "consumidor" })).loc.includes("err="));
+  check("HU-01 Registro con correo inválido muestra error", (await post(vis, "/registro", { nombre: "Ana", correo: "no-es-correo", password: "12345678", rol: "consumidor" })).loc.includes("err="));
+  check("HU-01 Registro válido de nuevo consumidor", (await post(vis, "/registro", { nombre: "Julián Ruiz", correo: "julian@correo.co", password: "clave12345", rol: "consumidor" })).loc.startsWith("/login?ok"));
+  check("HU-02 Login con clave incorrecta es rechazado", (await post(vis, "/login", { correo: "productor@demo.co", password: "mala" })).loc.includes("err="));
+  check("HU-02 Login de productor lleva al panel", (await post(prod, "/login", { correo: "productor@demo.co", password: "demo1234" })).loc === "/panel");
+  check("HU-02 Login de consumidor lleva al catálogo", (await post(cons, "/login", { correo: "consumidor@demo.co", password: "demo1234" })).loc === "/");
+  check("RN-01 Control de acceso: el consumidor no entra al panel del productor", (await cons("/panel")).s === 403);
+  check("HU-04 Publicar producto con datos válidos", (await post(prod, "/productos", { nombre: "Cebolla larga", categoria: "Verduras", precio: 2800, unidad: "kg", cantidad: 30, descripcion: "x" })).loc.startsWith("/panel?ok"));
+  check("HU-04 El producto publicado aparece en el catálogo público", (await vis("/")).t.includes("Cebolla larga"));
+  check("HU-04 Publicar con campos inválidos muestra error", (await post(prod, "/productos", { nombre: "", categoria: "Frutas", precio: 0, cantidad: 0 })).loc.includes("err="));
+  check("HU-09 Solicitud que supera el stock es rechazada (RN-03)", (await post(cons, "/solicitar/1", { cantidad: 999, contacto: "3100000000" })).loc.includes("err="));
+  check("HU-09 Solicitud válida queda pendiente", (await post(cons, "/solicitar/1", { cantidad: 5, contacto: "3100000000", mensaje: "¿Sábado?" })).loc.startsWith("/solicitudes?ok"));
+  check("HU-11 El consumidor ve su solicitud como Pendiente", (await cons("/solicitudes")).t.includes("Pendiente"));
+  check("HU-10 El productor ve la solicitud recibida", (await prod("/solicitudes")).t.includes("Tomate chonto"));
+  check("HU-10 El productor acepta la solicitud", (await post(prod, "/solicitudes/1/aceptar", {})).loc.startsWith("/solicitudes?ok"));
+  check("RN-03 Al aceptar se descuenta el inventario (40 − 5 = 35)", (await vis("/producto/1")).t.includes("Disponible: 35"));
+  check("HU-10 Una solicitud ya atendida no se puede modificar de nuevo", (await post(prod, "/solicitudes/1/rechazar", {})).loc.includes("err="));
+  await post(cons, "/solicitar/2", { cantidad: 2, contacto: "3100000000" });
+  check("HU-11 El consumidor puede cancelar una solicitud pendiente", (await post(cons, "/solicitudes/2/cancelar", {})).loc.startsWith("/solicitudes?ok"));
+  check("RN-02 Solo el productor dueño puede aceptar solicitudes", (await post(cons, "/solicitudes/2/aceptar", {})).loc.includes("err="));
+  check("HU-05 El productor oculta un producto y sale del catálogo", await (async () => { await post(prod, "/productos/4/visibilidad", {}); return !(await vis("/")).t.includes("Zanahoria"); })());
+  check("Seguridad: el texto del usuario se escapa (sin inyección HTML)", await (async () => { await post(prod, "/productos", { nombre: "<script>alert(1)</script>", categoria: "Frutas", precio: 1, cantidad: 1 }); return !(await vis("/")).t.includes("<script>alert(1)"); })());
+  console.log(`\nResultado: ${ok} pruebas aprobadas, ${fail} fallidas, ${ok + fail} en total.`);
+  srv.close(); process.exit(fail ? 1 : 0);
+});

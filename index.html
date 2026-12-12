@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriMarket · Maquetación del MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+<section class="screen" id="login" aria-label="Inicio de sesión">
+ <div class="hero"><h1>AgriMarket</h1><p>Compra frutas, verduras y tubérculos directamente a quien los cultiva.</p></div>
+ <div class="main">
+  <h2 style="margin-bottom:12px">Ingresar</h2>
+  <div class="field"><label for="l1">Correo electrónico</label><input id="l1" type="email" placeholder="nombre@correo.com"></div>
+  <div class="field"><label for="l2">Contraseña</label><input id="l2" type="password"></div>
+  <a class="btn" href="#catalogo">Ingresar</a>
+  <a class="link" href="#registro">¿Olvidaste tu contraseña?</a>
+  <a class="btn ghost" href="#registro">Crear cuenta</a>
+  <a class="link" href="#catalogo">Ver el catálogo sin registrarme</a>
+ </div>
+</section>
+
+<section class="screen" id="registro" aria-label="Registro">
+ <div class="top"><a href="#login" aria-label="Volver">←</a><h2>Crear cuenta</h2></div>
+ <div class="main">
+  <p>Elige cómo vas a usar AgriMarket:</p>
+  <div class="seg"><a class="on" href="#registro">Soy productor</a><a href="#registro">Soy consumidor</a></div>
+  <div class="field"><label for="r1">Nombre completo</label><input id="r1"></div>
+  <div class="field"><label for="r2">Correo electrónico</label><input id="r2" type="email"></div>
+  <div class="field"><label for="r3">Teléfono (opcional)</label><input id="r3" type="tel"></div>
+  <div class="field"><label for="r4">Contraseña</label><input id="r4" type="password"><small>Mínimo 8 caracteres.</small></div>
+  <p class="meta"><input type="checkbox" id="r5"> <label for="r5">Acepto la política de tratamiento de datos.</label></p>
+  <a class="btn" href="#panel">Crear cuenta</a>
+ </div>
+</section>
+
+<section class="screen" id="catalogo" aria-label="Catálogo">
+ <div class="top"><h2>Catálogo</h2><a href="#login">Salir</a></div>
+ <div class="main">
+  <div class="field"><label for="b1" class="meta">Buscar productos</label><input id="b1" type="search" placeholder="Tomate, papa, mora…"></div>
+  <div class="chips"><a class="chip on" href="#catalogo">Todos</a><a class="chip" href="#catalogo">Frutas</a><a class="chip" href="#catalogo">Verduras</a><a class="chip" href="#catalogo">Tubérculos</a><a class="chip" href="#catalogo">Lácteos</a></div>
+  <div class="grid">
+   <a class="card" href="#producto"><div class="ph v">Verduras</div><div class="b"><strong>Tomate chonto</strong><div class="price">$3.500 / kg</div><div class="meta">Vereda El Roble</div></div></a>
+   <a class="card" href="#producto"><div class="ph f">Frutas</div><div class="b"><strong>Mora de Castilla</strong><div class="price">$9.000 / kg</div><div class="meta">Vereda La Palma</div></div></a>
+   <a class="card" href="#producto"><div class="ph t">Tubérculos</div><div class="b"><strong>Papa pastusa</strong><div class="price">$2.200 / kg</div><div class="meta">Vereda El Roble</div></div></a>
+   <a class="card" href="#producto"><div class="ph v">Verduras</div><div class="b"><strong>Zanahoria</strong><div class="price">$1.800 / kg</div><div class="meta">Vereda San José</div></div></a>
+  </div>
+ </div>
+ <nav class="tabs"><a class="on" href="#catalogo">Catálogo</a><a href="#solicitudes">Mis solicitudes</a><a href="#panel">Perfil</a></nav>
+</section>
+
+<section class="screen" id="producto" aria-label="Detalle del producto">
+ <div class="top"><a href="#catalogo" aria-label="Volver">←</a><h2>Detalle del producto</h2></div>
+ <div class="ph v big">Verduras</div>
+ <div class="main">
+  <h1 style="font-size:1.5rem">Tomate chonto</h1>
+  <p class="price" style="font-size:1.25rem">$3.500 / kg</p>
+  <p class="meta">Disponible: 40 kg</p>
+  <div class="item"><strong>Finca La Esperanza</strong><div class="meta">Vereda El Roble · Productor desde 2026</div><a class="link" href="#producto">Ver perfil del productor</a></div>
+  <p style="margin-top:12px">Tomate cosechado esta semana, sin empaque industrial. Se entrega en canasta.</p>
+  <a class="btn alt" href="#solicitud">Solicitar compra</a>
+ </div>
+</section>
+
+<section class="screen" id="solicitud" aria-label="Solicitud de compra">
+ <div class="top"><a href="#producto" aria-label="Volver">←</a><h2>Solicitud de compra</h2></div>
+ <div class="main">
+  <div class="alert">El productor recibirá tu solicitud y te contactará. El pago y la entrega se acuerdan directamente con él.</div>
+  <p><strong>Tomate chonto</strong> · $3.500 / kg</p>
+  <div class="field"><label for="s1">Cantidad (kg)</label><input id="s1" type="number" value="5"><small>Máximo disponible: 40 kg.</small></div>
+  <div class="field"><label for="s2">Teléfono o correo de contacto</label><input id="s2"></div>
+  <div class="field"><label for="s3">Mensaje (opcional)</label><textarea id="s3" rows="3"></textarea></div>
+  <a class="btn" href="#solicitudes">Enviar solicitud</a>
+  <a class="btn ghost" href="#producto">Cancelar</a>
+ </div>
+</section>
+
+<section class="screen" id="panel" aria-label="Panel del productor">
+ <div class="top"><h2>Hola, Finca La Esperanza</h2><a href="#login">Salir</a></div>
+ <div class="main">
+  <div class="stat"><div><b>6</b>Productos</div><div><b>2</b>Pendientes</div><div><b>14</b>Atendidas</div></div>
+  <a class="btn alt" href="#nuevo">+ Agregar producto</a>
+  <h3 style="margin-top:18px">Mis productos</h3>
+  <div class="list">
+   <div class="item row"><div><strong>Tomate chonto</strong><div class="meta">40 kg · $3.500</div></div><span class="badge b-ok">Publicado</span></div>
+   <div class="item row"><div><strong>Papa pastusa</strong><div class="meta">120 kg · $2.200</div></div><span class="badge b-ok">Publicado</span></div>
+   <div class="item row"><div><strong>Cebolla larga</strong><div class="meta">0 kg · $2.800</div></div><span class="badge b-no">Oculto</span></div>
+  </div>
+  <a class="link" href="#nuevo">Editar un producto</a>
+ </div>
+ <nav class="tabs"><a class="on" href="#panel">Inicio</a><a href="#nuevo">Productos</a><a href="#solicitudes">Solicitudes</a></nav>
+</section>
+
+<section class="screen" id="nuevo" aria-label="Formulario de producto">
+ <div class="top"><a href="#panel" aria-label="Volver">←</a><h2>Nuevo producto</h2></div>
+ <div class="main">
+  <div class="field"><label for="n1">Nombre del producto</label><input id="n1"></div>
+  <div class="field"><label for="n2">Categoría</label><select id="n2"><option>Elegir…</option></select></div>
+  <div class="grid"><div class="field"><label for="n3">Precio (COP)</label><input id="n3" type="number"></div><div class="field"><label for="n4">Unidad</label><select id="n4"><option>kg</option></select></div></div>
+  <div class="field"><label for="n5">Cantidad disponible</label><input id="n5" type="number"></div>
+  <div class="field"><label for="n6">Foto</label><input id="n6" type="file"><small>Se reduce automáticamente para cargar rápido.</small></div>
+  <div class="field"><label for="n7">Descripción</label><textarea id="n7" rows="2"></textarea></div>
+  <a class="btn" href="#panel">Publicar</a>
+  <a class="btn ghost" href="#panel">Cancelar</a>
+ </div>
+</section>
+
+<section class="screen" id="solicitudes" aria-label="Solicitudes">
+ <div class="top"><h2>Solicitudes</h2><a href="#panel">Inicio</a></div>
+ <div class="main">
+  <div class="chips"><a class="chip on" href="#solicitudes">Pendientes (2)</a><a class="chip" href="#solicitudes">Aceptadas</a><a class="chip" href="#solicitudes">Rechazadas</a></div>
+  <div class="list">
+   <div class="item"><div class="row"><strong>5 kg · Tomate chonto</strong><span class="badge b-pend">Pendiente</span></div><div class="meta">Camila · 310 000 0000 · hace 1 h</div><p style="margin:8px 0 0">«¿Pueden entregarlo el sábado?»</p><div class="row" style="margin-top:10px"><a class="btn sm" href="#solicitudes">Aceptar</a><a class="btn sm ghost" href="#solicitudes">Rechazar</a></div></div>
+   <div class="item"><div class="row"><strong>2 kg · Papa pastusa</strong><span class="badge b-pend">Pendiente</span></div><div class="meta">Julián · correo · hace 3 h</div><div class="row" style="margin-top:10px"><a class="btn sm" href="#solicitudes">Aceptar</a><a class="btn sm ghost" href="#solicitudes">Rechazar</a></div></div>
+  </div>
+  <h3>Resumen de la semana</h3>
+  <div class="stat" style="margin-top:8px"><div><b>9</b>Recibidas</div><div><b>7</b>Aceptadas</div><div><b>2</b>Rechazadas</div></div>
+ </div>
+ <nav class="tabs"><a href="#panel">Inicio</a><a href="#nuevo">Productos</a><a class="on" href="#solicitudes">Solicitudes</a></nav>
+</section>
+
+<section class="screen" id="uikit" aria-label="Guía de estilos">
+ <div class="top"><h2>Guía de estilos · UIKit</h2></div>
+ <div class="main">
+  <h3>Colores</h3>
+  <div class="sw"><div style="background:#1E5B3A">Hoja #1E5B3A</div><div style="background:#8CC63F;color:#25261F">Brote #8CC63F</div><div style="background:#E9A21B;color:#25261F">Cosecha #E9A21B</div><div style="background:#25261F">Tinta #25261F</div><div style="background:#F2F5EC;color:#25261F;border:1px solid #D5DCCB">Fondo #F2F5EC</div><div style="background:#B3261E">Error #B3261E</div></div>
+  <h3 style="margin-top:14px">Tipografía</h3>
+  <p style="font-family:Sora,Arial;font-weight:800;font-size:1.75rem;margin:6px 0 0">Título H1 · Sora 28</p>
+  <p style="font-family:Sora,Arial;font-weight:600;font-size:1.375rem;margin:4px 0">Título H2 · Sora 22</p>
+  <p>Texto de cuerpo · Nunito Sans 16 / 1,45</p>
+  <p class="meta">Texto secundario · Nunito Sans 14</p>
+  <h3 style="margin-top:14px">Botones</h3>
+  <a class="btn" href="#uikit">Primario</a><a class="btn alt" href="#uikit">Acción destacada</a><a class="btn ghost" href="#uikit">Secundario</a>
+  <h3 style="margin-top:18px">Campos</h3>
+  <div class="field"><label for="u1">Normal</label><input id="u1" placeholder="Texto de ayuda"></div>
+  <div class="field err"><label for="u2">Con error</label><input id="u2" value="dato"><small>Mensaje de error claro.</small></div>
+  <h3>Chips y estados</h3>
+  <div class="chips"><span class="chip on">Activo</span><span class="chip">Inactivo</span></div>
+  <span class="badge b-ok">Publicado</span> <span class="badge b-pend">Pendiente</span> <span class="badge b-no">Rechazado</span>
+  <h3 style="margin-top:18px">Tarjeta de producto</h3>
+  <div style="width:170px;margin-top:8px"><div class="card"><div class="ph v">Verduras</div><div class="b"><strong>Producto</strong><div class="price">$0 / kg</div><div class="meta">Vereda</div></div></div></div>
+ </div>
+</section>
+
+</div>
+</body>
+</html>
